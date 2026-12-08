@@ -1,5 +1,4 @@
 'use strict';
-import Promise from 'pinkie';
 import parseCapabilities from 'desired-capabilities';
 import LambdaTestTunnel from '@lambdatest/node-tunnel';
 import fs from 'fs';

@@ -32,7 +32,6 @@
     "@lambdatest/node-tunnel": "^4.0.8",
     "axios": "^1.9.0",
     "desired-capabilities": "^0.1.0",
-    "pinkie": "^2.0.4",
     "portfinder": "^1.0.32",
     "wd": "^1.14.0"
   },

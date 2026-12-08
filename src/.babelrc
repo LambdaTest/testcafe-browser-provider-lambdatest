@@ -4,17 +4,14 @@
     [
       "@babel/preset-env",
       {
-        "loose": true
+        "loose": true,
+        "targets": {
+          "node": "14"
+        }
       }
     ]
   ],
   "plugins": [
-    [
-      "@babel/plugin-transform-runtime",
-      {
-        "corejs": 2
-      }
-    ],
     "add-module-exports",
     "@babel/plugin-syntax-dynamic-import",
     "@babel/plugin-syntax-import-meta",

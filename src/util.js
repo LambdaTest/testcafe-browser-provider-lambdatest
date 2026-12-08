@@ -1,14 +1,12 @@
 'use strict';
 import _request from 'request';
-import Promise from 'pinkie';
 import pify from 'pify';
 import parseCapabilities from 'desired-capabilities';
 import LambdaTestTunnel from '@lambdatest/node-tunnel';
 import fs from 'fs';
 import axios from 'axios';
 
-const promisify = (fn) => pify(fn, Promise);
-const request = promisify(_request, Promise);
+const request = pify(_request);
 
 const PROCESS_ENVIRONMENT = process.env;
 const BASE_URL = 'https://api.lambdatest.com/api/v1';

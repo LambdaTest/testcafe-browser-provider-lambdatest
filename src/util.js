@@ -1,14 +1,8 @@
 'use strict';
-import _request from 'request';
-import Promise from 'pinkie';
-import pify from 'pify';
 import parseCapabilities from 'desired-capabilities';
 import LambdaTestTunnel from '@lambdatest/node-tunnel';
 import fs from 'fs';
 import axios from 'axios';
-
-const promisify = (fn) => pify(fn, Promise);
-const request = promisify(_request, Promise);
 
 const PROCESS_ENVIRONMENT = process.env;
 const BASE_URL = 'https://api.lambdatest.com/api/v1';
@@ -55,13 +49,18 @@ if (PROCESS_ENVIRONMENT.LT_ENABLE_TRACE) isTraceEnable = true;
  * @throws {Error} Throws an error if the request fails.
 */
 async function requestApi (options) {
-    const response = await request(options);
+    const config = typeof options === 'string' ? { url: options } : options;
+    const response = await axios({
+        ...config,
+        transformResponse: (data) => data,
+        validateStatus:    () => true,
+    });
 
     try {
-        return IsJsonString(response.body);
+        return IsJsonString(response.data);
     }
     catch (err) {
-        showTrace('API Response', response.body);
+        showTrace('API Response', response.data);
         showTrace('Error while API call ', err);
         return null;
     }
@@ -574,7 +573,7 @@ async function _updateJobStatus (
     const options = {
         method: 'PATCH',
 
-        uri: `${AUTOMATION_BASE_URL}/sessions/${sessionID}`,
+        url: `${AUTOMATION_BASE_URL}/sessions/${sessionID}`,
 
         headers: {
             Authorization: `Basic ${Buffer.from(PROCESS_ENVIRONMENT.LT_USERNAME + ':' + PROCESS_ENVIRONMENT.LT_ACCESS_KEY).toString('base64')}`,
@@ -586,13 +585,11 @@ async function _updateJobStatus (
             client: 'testcafe',
         },
 
-        body: {
+        data: {
             'status_ind': jobPassed ? 'passed' : 'failed',
 
             reason: errorReason,
         },
-
-        json: true,
     };
 
     return await requestApi(options);
